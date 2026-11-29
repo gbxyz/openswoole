@@ -27,10 +27,10 @@ jobs:
             ubuntu_version: resolute
             swoole_version: 26.11.0
 
-          - version: 8.6
-            tag: gbxyz/openswoole:php86-resolute
-            ubuntu_version: resolute
-            swoole_version: 26.11.0
+#          - version: 8.6
+#            tag: gbxyz/openswoole:php86-resolute
+#            ubuntu_version: resolute
+#            swoole_version: 26.11.0
 
     steps:
       - uses: actions/checkout@v4
