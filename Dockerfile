@@ -6,11 +6,14 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt -qqq update --allow-releaseinfo-change
 
-RUN apt -qqq install software-properties-common
+RUN apt -qqq install curl ca-certificates
 
-RUN add-apt-repository --yes ppa:ondrej/php
+RUN /usr/sbin/update-ca-certificates
 
-RUN apt -qqq install ca-certificates && /usr/sbin/update-ca-certificates
+#
+# it's not very Dockerish but this is the supported way to install the repo
+#
+RUN curl -fsSL https://packages.sury.org/php/README.txt | bash
 
 ARG PHP_VERSION=8.5
 
