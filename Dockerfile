@@ -44,7 +44,7 @@ RUN apt -qqq install php-pear composer libcurl4-openssl-dev g++ make
 RUN pecl channel-update pecl.php.net
 
 ARG SWOOLE_OPTS='enable-sockets="yes" enable-openssl="yes" enable-http2="yes" enable-mysqlnd="yes" enable-hook-curl="yes" with-postgres="no"'
-ARG SWOOLE_VERSION='26.2.0'
+ARG SWOOLE_VERSION='26.11.1'
 
 RUN pecl install --configureoptions $SWOOLE_OPTS openswoole-${SWOOLE_VERSION}
 
